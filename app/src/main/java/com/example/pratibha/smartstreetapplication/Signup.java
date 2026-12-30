@@ -42,7 +42,7 @@ protected void onCreate(Bundle savedInstanceState) {
 				c.setName(namestr);
 				c.setEmail(emailstr);
 				c.setUname(userstr);
-				c.setPass(passstr);
+				c.setPass(PasswordHasher.hash(passstr));
 				helper.insertContact(c);
 				Intent i = new Intent(Signup.this,MainActivity.class);
 				startActivity(i);

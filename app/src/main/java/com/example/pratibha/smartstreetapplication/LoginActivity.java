@@ -29,8 +29,12 @@ public class LoginActivity extends Activity {
 				String pass = et2.getText().toString();
 				
 				String password = helper.searchPass(str);
-				if(pass.equals(password))
+				if(PasswordHasher.matches(pass, password))
 				{
+					if(!PasswordHasher.isHashed(password))
+					{
+						helper.updatePass(str, PasswordHasher.hash(pass));
+					}
 					Intent i = new Intent(LoginActivity.this,MainActivity.class);
 					i.putExtra("User",str);
 					startActivity(i);

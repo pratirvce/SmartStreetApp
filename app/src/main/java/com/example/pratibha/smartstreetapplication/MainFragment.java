@@ -71,9 +71,6 @@ public class MainFragment extends Fragment{
         manager.registerCallback(mCallbackManager, new FacebookCallback<LoginResult>() {
             @Override
             public void onSuccess(LoginResult loginResult) {
-                AccessToken accessToken = loginResult.getAccessToken();
-                String token = accessToken.getToken();
-                Log.i("MainFragment", token);
                 GraphRequest request = GraphRequest.newMeRequest(
                         loginResult.getAccessToken(),
                         new GraphRequest.GraphJSONObjectCallback() {
@@ -81,9 +78,6 @@ public class MainFragment extends Fragment{
                             public void onCompleted(
                                     JSONObject object,
                                     GraphResponse response) {
-                                // Application code
-                                Log.v("MainFragment", response.toString());
-
                                 try {
                                     String userName = object.optString("name");
                                     fragmentChangeListener.changeFragment(userName);
@@ -105,7 +99,6 @@ public class MainFragment extends Fragment{
                         HttpMethod.GET,
                         new GraphRequest.Callback() {
                             public void onCompleted(GraphResponse response) {
-                                Log.v("MainFragment Friends", response.toString());
                             }
                         }
                 ).executeAsync();

@@ -82,4 +82,13 @@ public class DatabaseHelper extends SQLiteOpenHelper{
 		
 	}
 
+	public void updatePass(String uname, String hashedPass)
+	{
+		db = this.getWritableDatabase();
+		ContentValues values = new ContentValues();
+		values.put(COLUMN_PASS, hashedPass);
+		db.update(TABLE_NAME, values, COLUMN_UNAME + "=?", new String[] { uname });
+		db.close();
+	}
+
 }
