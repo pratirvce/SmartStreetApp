@@ -1,5 +1,6 @@
 package com.example.pratibha.smartstreetapplication;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -8,12 +9,11 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-public class Signup extends MainActivity{
+public class Signup extends Activity {
 
 DatabaseHelper helper = new DatabaseHelper(this);
 @Override
 protected void onCreate(Bundle savedInstanceState) {
-	// TODO Auto-generated method stub
 	super.onCreate(savedInstanceState);
 	setContentView(R.layout.signup);
 	Button reg = (Button) findViewById(R.id.register);
@@ -23,7 +23,6 @@ protected void onCreate(Bundle savedInstanceState) {
 		
 		@Override
 		public void onClick(View v) {
-			// TODO Auto-generated method stub
 			EditText name = (EditText) findViewById(R.id.Sname);
 			EditText email = (EditText) findViewById(R.id.email);
 			EditText username = (EditText) findViewById(R.id.username);
@@ -35,6 +34,16 @@ protected void onCreate(Bundle savedInstanceState) {
 			String userstr = username.getText().toString();
 			String passstr = password.getText().toString();
 			String constr = conpass.getText().toString();
+			if(userstr.length() == 0 || namestr.length() == 0 || emailstr.length() == 0)
+			{
+				Toast.makeText(getBaseContext(), "Name, email, and username are required", Toast.LENGTH_SHORT).show();
+				return;
+			}
+			if(!SessionManager.isPasswordValid(passstr))
+			{
+				Toast.makeText(getBaseContext(), "Use at least 8 characters with a letter and a number", Toast.LENGTH_SHORT).show();
+				return;
+			}
 			if(passstr.equals(constr))
 			{
 				Toast.makeText(getBaseContext(), "Registration Successful", Toast.LENGTH_SHORT).show();
@@ -44,8 +53,10 @@ protected void onCreate(Bundle savedInstanceState) {
 				c.setUname(userstr);
 				c.setPass(PasswordHasher.hash(passstr));
 				helper.insertContact(c);
+				SessionManager.start(Signup.this, userstr);
 				Intent i = new Intent(Signup.this,MainActivity.class);
 				startActivity(i);
+				finish();
 				
 			}
 			else

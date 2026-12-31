@@ -1,9 +1,11 @@
 package com.example.pratibha.smartstreetapplication;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.media.MediaPlayer;
 import android.media.MediaRecorder;
 import android.os.Bundle;
-import android.os.Environment;
+import android.support.annotation.NonNull;
 import android.support.v7.app.AppCompatActivity;
 import android.view.View;
 import android.view.View.OnClickListener;
@@ -22,16 +24,21 @@ public class AudioActivity extends AppCompatActivity {
     private Button playBtn;
     private Button stopPlayBtn;
     private TextView text;
+    private static final int RC_AUDIO = 201;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!SessionManager.requireLogin(this)) {
+            return;
+        }
         setContentView(R.layout.activity_audio);
 
         text = (TextView) findViewById(R.id.text1);
-        // store it to sd card
-        outputFile = Environment.getExternalStorageDirectory().
-                getAbsolutePath() + "/javacodegeeksRecording.3gpp";
+        outputFile = getFilesDir().getAbsolutePath() + "/recording.3gpp";
+        if (!PermissionHelper.hasPermissions(this, new String[]{Manifest.permission.RECORD_AUDIO})) {
+            PermissionHelper.request(this, new String[]{Manifest.permission.RECORD_AUDIO}, RC_AUDIO);
+        }
 
         myRecorder = new MediaRecorder();
         myRecorder.setAudioSource(MediaRecorder.AudioSource.MIC);
@@ -80,7 +87,20 @@ public class AudioActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == RC_AUDIO && (grantResults.length == 0 || grantResults[0] != PackageManager.PERMISSION_GRANTED)) {
+            Toast.makeText(this, "Microphone permission is required to record audio", Toast.LENGTH_SHORT).show();
+            finish();
+        }
+    }
+
     public void start(View view){
+        if (!PermissionHelper.hasPermissions(this, new String[]{Manifest.permission.RECORD_AUDIO})) {
+            PermissionHelper.request(this, new String[]{Manifest.permission.RECORD_AUDIO}, RC_AUDIO);
+            return;
+        }
         try {
             myRecorder.prepare();
             myRecorder.start();

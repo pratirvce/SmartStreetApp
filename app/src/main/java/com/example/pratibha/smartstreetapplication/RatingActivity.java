@@ -19,6 +19,9 @@ public class RatingActivity extends Activity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!SessionManager.requireLogin(this)) {
+            return;
+        }
         setContentView(R.layout.activity_rating);
 
         addListenerOnRatingBar();

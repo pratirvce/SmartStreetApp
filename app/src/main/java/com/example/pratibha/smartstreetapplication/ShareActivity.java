@@ -20,6 +20,9 @@ public class ShareActivity extends Activity implements FragmentChangeListener{
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!SessionManager.requireLogin(this)) {
+            return;
+        }
         FacebookSdk.sdkInitialize(getApplicationContext());
         setContentView(R.layout.activity_share);
 

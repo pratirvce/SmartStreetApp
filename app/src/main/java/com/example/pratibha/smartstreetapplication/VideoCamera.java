@@ -18,6 +18,9 @@ public class VideoCamera extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!SessionManager.requireLogin(this)) {
+            return;
+        }
         setContentView(R.layout.activity_video_camera);
 
         photoButton = (Button) findViewById(R.id.cameraButton);

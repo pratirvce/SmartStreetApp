@@ -38,7 +38,13 @@ public class BarcodeScanner extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!SessionManager.requireLogin(this)) {
+            return;
+        }
         setContentView(R.layout.barcode_scanner);
+        if (!PermissionHelper.hasPermissions(this, new String[]{android.Manifest.permission.CAMERA})) {
+            PermissionHelper.request(this, new String[]{android.Manifest.permission.CAMERA}, 301);
+        }
 
         initControls();
     }
@@ -129,8 +135,6 @@ public class BarcodeScanner extends AppCompatActivity {
                 SymbolSet syms = scanner.getResults();
                 for (Symbol sym : syms) {
 
-                    Log.i("<<<<<<Asset Code>>>>> ",
-                            "<<<<Bar Code>>> " + sym.getData());
                     String scanResult = sym.getData().trim();
 
                     showAlertDialog(scanResult);

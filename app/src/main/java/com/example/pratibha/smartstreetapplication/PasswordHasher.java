@@ -2,6 +2,7 @@ package com.example.pratibha.smartstreetapplication;
 
 import android.util.Base64;
 
+import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.security.spec.KeySpec;
 
@@ -33,14 +34,25 @@ final class PasswordHasher {
             return false;
         }
         if (!isHashed(stored)) {
-            return password.equals(stored);
+            return constantTimeEquals(password, stored);
         }
         String[] parts = stored.split("\\$");
         if (parts.length != 3) {
             return false;
         }
         byte[] salt = Base64.decode(parts[1], Base64.NO_WRAP);
-        return pbkdf2(password, salt).equals(parts[2]);
+        return constantTimeEquals(pbkdf2(password, salt), parts[2]);
+    }
+
+    private static boolean constantTimeEquals(String left, String right) {
+        if (left == null || right == null) {
+            return false;
+        }
+        try {
+            return MessageDigest.isEqual(left.getBytes("UTF-8"), right.getBytes("UTF-8"));
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private static String pbkdf2(String password, byte[] salt) {

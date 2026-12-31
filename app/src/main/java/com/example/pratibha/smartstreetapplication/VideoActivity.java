@@ -23,6 +23,10 @@ public class VideoActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        if (!SessionManager.requireLogin(this)) {
+            super.onCreate(savedInstanceState);
+            return;
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_video_app);
         mRecordView = (Button) findViewById(R.id.recordButton);

@@ -24,9 +24,16 @@ public class LoginActivity extends Activity {
 			
 			@Override
 			public void onClick(View v) {
-				// TODO Auto-generated method stub
+				if (SessionManager.isLockedOut(LoginActivity.this)) {
+					Toast.makeText(getBaseContext(), "Too many attempts. Try again later.", Toast.LENGTH_LONG).show();
+					return;
+				}
 				String str = et1.getText().toString();
 				String pass = et2.getText().toString();
+				if (str.length() == 0 || pass.length() == 0) {
+					Toast.makeText(getBaseContext(), "Enter a username and password", Toast.LENGTH_LONG).show();
+					return;
+				}
 				
 				String password = helper.searchPass(str);
 				if(PasswordHasher.matches(pass, password))
@@ -35,12 +42,17 @@ public class LoginActivity extends Activity {
 					{
 						helper.updatePass(str, PasswordHasher.hash(pass));
 					}
+					SessionManager.recordSuccessfulLogin(LoginActivity.this);
+					SessionManager.start(LoginActivity.this, str);
 					Intent i = new Intent(LoginActivity.this,MainActivity.class);
 					i.putExtra("User",str);
 					startActivity(i);
+					finish();
 				}
-				else
+				else {
+					SessionManager.recordFailedLogin(LoginActivity.this);
 					Toast.makeText(getBaseContext(), "Login Failed! Please Signup or check your credentials", Toast.LENGTH_LONG).show();
+				}
 				
 			}
 		});
@@ -48,7 +60,6 @@ public class LoginActivity extends Activity {
 			
 			@Override
 			public void onClick(View v) {
-				// TODO Auto-generated method stub
 				Intent i2 = new Intent(LoginActivity.this,Signup.class);
 				startActivity(i2);
 			}

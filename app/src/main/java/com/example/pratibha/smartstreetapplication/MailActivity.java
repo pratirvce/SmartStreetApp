@@ -26,6 +26,9 @@ public class MailActivity extends Activity implements OnClickListener {
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
+        if (!SessionManager.requireLogin(this)) {
+            return;
+        }
         setContentView(R.layout.activity_mail);
         editTextEmail = (EditText) findViewById(R.id.editTextTo);
         editTextSubject = (EditText) findViewById(R.id.editTextSubject);
@@ -40,15 +43,7 @@ public class MailActivity extends Activity implements OnClickListener {
 
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (requestCode == PICK_FROM_GALLERY && resultCode == RESULT_OK) {
-            Uri selectedImage = data.getData();
-            String[] filePathColumn = { MediaStore.Images.Media.DATA };
-            Cursor cursor = getContentResolver().query(selectedImage,filePathColumn, null, null, null);
-            cursor.moveToFirst();
-            columnIndex = cursor.getColumnIndex(filePathColumn[0]);
-            attachmentFile = cursor.getString(columnIndex);
-            Log.e("Attachment Path:", attachmentFile);
-            URI = Uri.parse("file://" + attachmentFile);
-            cursor.close();
+            URI = data.getData();
         }
     }
 
@@ -75,6 +70,7 @@ public class MailActivity extends Activity implements OnClickListener {
 
                 if (URI != null) {
                     emailIntent.putExtra(Intent.EXTRA_STREAM, URI);
+                    emailIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 }
 
                 emailIntent.putExtra(Intent.EXTRA_TEXT, message);

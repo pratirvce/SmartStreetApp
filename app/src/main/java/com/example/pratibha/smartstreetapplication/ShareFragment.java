@@ -153,7 +153,6 @@ public class ShareFragment extends Fragment implements View.OnClickListener{
         startActivityForResult(intent, SELECT_PICTURE);
     }
     private void publishPicture(String path){
-        Log.i("ShareFragment image", path);
         BitmapFactory.Options options = new BitmapFactory.Options();
         options.inPreferredConfig = Bitmap.Config.ARGB_8888;
         Bitmap image = BitmapFactory.decodeFile(path, options);
@@ -181,7 +180,6 @@ public class ShareFragment extends Fragment implements View.OnClickListener{
         startActivityForResult(intent, SELECT_VIDEO);
     }
     private void publishVideo(String path){
-        Log.i("ShareFragment video", path);
         File file = new File(path);
         Uri videoUrl = Uri.fromFile(file);
         ShareVideo video = new ShareVideo.Builder()

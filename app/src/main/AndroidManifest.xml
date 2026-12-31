@@ -30,6 +30,8 @@
 
     <application
         android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:icon="@drawable/smart"
         android:label="@string/app_name"
         android:theme="@style/AppTheme">
@@ -43,16 +45,20 @@
         </activity>
         <activity
             android:name=".BarcodeScanner"
+            android:exported="false"
             android:label="@string/app_name" />
         <activity
             android:name=".PlacesPickerActivity"
+            android:exported="false"
             android:label="@string/app_name" />
         <activity
             android:name=".CameraIntentActivity"
+            android:exported="false"
             android:label="@string/app_name"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".VideoActivity"
+            android:exported="false"
             android:label="@string/app_name"
             android:theme="@style/AppTheme.NoActionBar" />
 
@@ -65,41 +71,49 @@
 
         <activity
             android:name=".ShareActivity"
+            android:exported="false"
             android:label="@string/app_name"
             />
 
         <activity
             android:name=".MainActivity"
+            android:exported="false"
             android:label="@string/app_name"
              />
 
         <activity
             android:name=".MailActivity"
+            android:exported="false"
             android:label="@string/app_name"
             />
 
         <activity
             android:name=".RatingActivity"
+            android:exported="false"
             android:label="@string/app_name"
              />
 
         <activity
             android:name=".Redirect"
+            android:exported="false"
             android:label="@string/app_name"
              />
 
         <activity
             android:name=".Signup"
+            android:exported="false"
             android:label="@string/app_name"
              />
 
         <activity
             android:name=".AudioActivity"
+            android:exported="false"
             android:label="@string/app_name"
              />
 
         <activity
             android:name=".VideoCamera"
+            android:exported="false"
             android:label="@string/app_name"
              />
 

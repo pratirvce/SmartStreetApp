@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
-import android.text.Html;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -32,7 +31,17 @@ public class PlacesPickerActivity extends AppCompatActivity {
         @Override
         protected void onCreate(Bundle savedInstanceState) {
             super.onCreate(savedInstanceState);
+            if (!SessionManager.requireLogin(this)) {
+                return;
+            }
             setContentView(R.layout.activity_place_picker);
+            if (!PermissionHelper.hasPermissions(this, new String[]{
+                    android.Manifest.permission.ACCESS_FINE_LOCATION,
+                    android.Manifest.permission.ACCESS_COARSE_LOCATION})) {
+                PermissionHelper.request(this, new String[]{
+                        android.Manifest.permission.ACCESS_FINE_LOCATION,
+                        android.Manifest.permission.ACCESS_COARSE_LOCATION}, 401);
+            }
             mName = (TextView) findViewById(R.id.textView);
             mAddress = (TextView) findViewById(R.id.textView2);
             mAttributions = (TextView) findViewById(R.id.textView3);
@@ -72,7 +81,7 @@ public class PlacesPickerActivity extends AppCompatActivity {
 
                 mName.setText(name);
                 mAddress.setText(address);
-                mAttributions.setText(Html.fromHtml(attributions));
+                mAttributions.setText(attributions);
 
                 Toast.makeText(this, "Success", Toast.LENGTH_LONG).show();
             } else {
